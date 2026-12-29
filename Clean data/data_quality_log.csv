@@ -1,0 +1,25 @@
+﻿issue,rows,action,why
+Status written in 16 ways,1814,One spelling for each of 4 statuses,Otherwise about 3% of successful payments are missed. Declined joins Failed: no money moved
+Missing merchant_id,2134,Filled from the merchant name,Needed for the commission rate
+Missing location,3041,Unknown,"Cannot be known, guessing would be wrong"
+Missing payment_method,62,Unknown,"Cannot be known, guessing would be wrong"
+Amount stored as text (SAR or comma),11076,Converted to a number,Text cannot be summed
+Negative amount,734,Removed the minus sign,"Successful ones earned normal points, and refunds have their own status"
+Placeholder amount 9999999,7,Treated as missing,Not a real payment
+Amount 100 times too large,47,Divided by 100,"The result matches the loyalty points. 8 of these are test rows, removed in step 5"
+"Missing amount, successful payment (includes placeholders)",855,Estimated as points x 10 + 5,The error is never more than SAR 5
+"Missing amount, unsuccessful payment",66,Left empty,Not part of TPV
+Test accounts (TEST_),155,Removed,"Used by staff to try the app, not real customers"
+Exact duplicate rows,1097,Kept one copy,The same record exported twice
+Same transaction_id as Pending and Successful,450,Kept Successful,"Pending is a step on the way, Successful is the final result"
+Date written as DD/MM/YYYY,7074,Read with the day first,"The first number reaches 31, the second stops at 12"
+Missing date,707,Left empty,"Counted in totals, not in monthly numbers"
+Date in 2029,30,"Date emptied, payment kept",The data ends in November 2026
+14-16 Sep 2026 payments repeated under new IDs,273,Kept one copy,"Same customer, merchant, product, amount and second. Only 1 other case in the data"
+Category written in 63 ways,7131,One spelling for each of 11 categories,"Capital letters, extra spaces, and 3 typed instead of e"
+Merchant listed twice,3,Kept one row,Joining the tables would count that merchant's payments twice
+Missing merchant_name,2358,Filled from merchant_id,The ID gives the official name
+"Customer city, nationality or gender written in different ways",1726,One spelling for each value,Includes Arabic names and short forms such as RUH and KSA
+Duplicate customers,90,Kept one row,Identical once the spelling is fixed
+Missing signup_channel,240,Unknown,"Cannot be known, guessing would be wrong"
+Payment from a user not in customers.csv,120,Kept,"Real payments: in TPV, but not in the signup channel analysis"

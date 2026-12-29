@@ -1,0 +1,6 @@
+pandas
+duckdb==2.0.1
+matplotlib
+jupyter
+streamlit
+requests
